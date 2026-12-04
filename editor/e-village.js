@@ -730,11 +730,9 @@ dojo.declare("classes.KGSaveEdit.VillageManager", [classes.KGSaveEdit.UI.Tab, cl
 
 	massEditKittens: function () {
 		var count = this.selectedKittens.length;
-		var msg = count === 1 ? $I("KGSaveEdit.village.massedit.confirm.one") : $I("KGSaveEdit.village.massedit.confirm.many", [count]);
 		if (
 			!this.massEditNode || dojo.hasClass(this.massEditNode, "hidden") ||
-			!count || !dojo.query(".massEditKittensPropControl:checked").length ||
-			!confirm(msg)
+			!count || !dojo.query(".massEditKittensPropControl:checked").length
 		) {
 			return false;
 		}
