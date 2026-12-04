@@ -468,14 +468,18 @@ input.integerInput.timeInput {
 }
 
 #tabContainer {
+    align-items: center;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: safe center;
+    left: 0;
+    min-height: 40px;
+    overflow-x: auto;
+    padding: 2px 25px 0 0;
     position: absolute;
     top: 0;
-    left: 0;
-    width: 100%;
-    background-color: #ffffff;
-    padding: 2px 25px 0 0;
     white-space: nowrap;
-    overflow-x: auto;
+    width: 100%;
 }
 
 #tabContainer * {
