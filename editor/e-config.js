@@ -4,7 +4,7 @@ require([], function () {
 
 dojo.declare("classes.KGSaveEdit.KGConfig", null, {
 	statics: {
-		locales: ["br", "cz", "de", "es", "fr", "ja", "pl", "ru", "zh", "zht"]
+		locales: ["br", "cz", "de", "es", "fr", "ja", "pl", "ru", "sv", "zh", "zht"]
 	}
 });
 
@@ -45,6 +45,7 @@ dojo.declare("classes.KGSaveEdit.i18n.Lang", null, {
 			"ja":  "日本語",
 			"pl":  "Polski",
 			"ru":  "Русский",
+			"sv":  "Svenska",
 			"zh":  "中文",
 			"zht": "漢語"
 		};
