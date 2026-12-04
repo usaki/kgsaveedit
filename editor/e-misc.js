@@ -59,7 +59,8 @@ dojo.declare("classes.KGSaveEdit.OptionsTab", classes.KGSaveEdit.UI.Tab, {
 			src: "game.opts"
 		}, {
 			name: "disableTelemetry",
-			descKey: "ui.option.disable.telemetry"
+			descKey: "ui.option.disable.telemetry",
+			src: "game.opts"
 		}, {
 			name: "enableRedshift",
 			descKey: "ui.option.enable.redshift",
