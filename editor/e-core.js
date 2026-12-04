@@ -312,6 +312,38 @@ dojo.declare("classes.KGSaveEdit.TooltipItem", classes.KGSaveEdit.core, {
 				return;
 			}
 
+			var vv = window.visualViewport;
+
+			// adjust tooltip based on Y-axis of current input-box
+			if (vv && window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+			    var field = document.activeElement;
+			    var anchor = field && field.matches("input.integerInput") ? field : node;
+			    var rect = anchor.getBoundingClientRect();
+			    var gap = 8;
+			    var top = vv.offsetTop;
+			    var bottom = top + vv.height;
+			    var above = Math.min(rect.top, bottom) - top - 2 * gap;
+			    var below = bottom - Math.max(rect.bottom, top) - 2 * gap;
+			    var room = Math.max(above, below);
+			
+			    if (room < 24) {
+			        tooltip.style.visibility = "hidden";
+			        return;
+			    }
+			
+			    tooltip.style.position = "fixed";
+			    tooltip.style.left = (vv.offsetLeft + gap) + "px";
+			    tooltip.style.maxWidth = (vv.width - 2 * gap) + "px";
+			    tooltip.style.minHeight = "0";
+			    tooltip.style.maxHeight = room + "px";
+			    tooltip.style.overflow = "hidden";
+			    tooltip.style.pointerEvents = "none";
+			    tooltip.style.top = (above >= below
+			        ? Math.min(rect.top, bottom) - gap - tooltip.offsetHeight
+			        : Math.max(rect.bottom, top) + gap) + "px";
+			    return;
+			}
+			
 			var pos = self.getTooltipOffset(node);
 			pos.top = Math.abs(pos.top - viewPos.y);
 
