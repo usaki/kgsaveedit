@@ -291,6 +291,13 @@
 					dojo.addClass("load", "hidden");
 					window.catchError.remove();
 
+					document.getElementById("tabBlocksContainer").addEventListener("scroll", function () {
+					    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+					        game.tooltipUpdateFunc = null;
+					        game.updateTooltip();
+					    }
+					}, { passive: true });
+
 					$(document).on("keyup keydown keypress", function (ev) {
 						game.keyStates = {
 							shiftKey: ev.shiftKey,
